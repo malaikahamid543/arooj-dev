@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Arooj Fatima Portfolio</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    header{
+      width:100%;
+      padding:20px 10%;
+      position:fixed;
+      top:0;
+      left:0;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.3);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+      animation:topSlide 1s ease forwards;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:800;
+      color:#a855f7;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:25px;
+      transition:.3s;
+      font-weight:500;
+    }
+
+    nav a:hover{
+      color:#a855f7;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 10%;
+      flex-wrap:wrap;
+      gap:40px;
+    }
+
+    .hero-text{
+      max-width:600px;
+    }
+
+    .hero-text h3{
+      font-size:28px;
+      color:#a855f7;
+      font-weight:700;
+      opacity:0;
+      animation:leftSlide 1s ease forwards;
+      animation-delay:.5s;
+    }
+
+    .hero-text h1{
+      font-size:75px;
+      line-height:90px;
+      margin:15px 0;
+      font-weight:900;
+      opacity:0;
+      animation:leftSlide 1s ease forwards;
+      animation-delay:1s;
+    }
+
+    .hero-text p{
+      color:#d1d5db;
+      line-height:32px;
+      margin-bottom:30px;
+      opacity:0;
+      animation:leftSlide 1s ease forwards;
+      animation-delay:1.5s;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 35px;
+      background:#a855f7;
+      color:white;
+      text-decoration:none;
+      border-radius:40px;
+      box-shadow:0 0 20px #a855f7;
+      transition:.4s;
+      opacity:0;
+      animation:bottomSlide 1s ease forwards;
+      animation-delay:2s;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+    }
+
+    /* SOCIAL BUTTONS */
+
+    .social-btns{
+      display:flex;
+      gap:15px;
+      margin-top:25px;
+      flex-wrap:wrap;
+    }
+
+    .social-btn{
+      padding:12px 25px;
+      background:#111827;
+      border:2px solid #a855f7;
+      color:white;
+      text-decoration:none;
+      border-radius:40px;
+      transition:.4s;
+      font-weight:600;
+    }
+
+    .social-btn:hover{
+      background:#a855f7;
+      box-shadow:0 0 20px #a855f7;
+      transform:translateY(-5px);
+    }
+
+    /* HERO IMAGE */
+
+    .hero-img img{
+      width:280px;
+      height:280px;
+      object-fit:cover;
+      border-radius:50%;
+      border:5px solid #a855f7;
+      box-shadow:0 0 40px #9333ea;
+      opacity:0;
+      animation:rightSlide 1.5s ease forwards;
+      animation-delay:1s;
+    }
+
+    /* TITLE */
+
+    .title{
+      text-align:center;
+      font-size:50px;
+      margin-bottom:60px;
+      color:#a855f7;
+      font-weight:800;
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    /* ABOUT */
+
+    .about-container{
+      display:flex;
+      gap:50px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .about-container img{
+      width:260px;
+      height:260px;
+      object-fit:cover;
+      border-radius:20px;
+      border:4px solid #a855f7;
+      box-shadow:0 0 30px #7e22ce;
+    }
+
+    .about-text{
+      flex:1;
+    }
+
+    .about-text p{
+      line-height:32px;
+      color:#d1d5db;
+      font-size:17px;
+    }
+
+    /* SKILLS */
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .skill-box{
+      background:#111827;
+      padding:35px;
+      border-radius:20px;
+      text-align:center;
+      transition:1s;
+      opacity:0;
+      transform:translateY(80px);
+    }
+
+    .skill-box:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px #9333ea;
+    }
+
+    .skill-box h3{
+      color:#a855f7;
+      margin-bottom:15px;
+      font-size:25px;
+    }
+
+    /* PROJECTS */
+
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:#111827;
+      border-radius:20px;
+      overflow:hidden;
+      transition:1s;
+      opacity:0;
+      transform:translateY(80px);
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px #9333ea;
+    }
+
+    .project-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .project-info{
+      padding:20px;
+    }
+
+    .project-info h3{
+      color:#a855f7;
+      margin-bottom:10px;
+    }
+
+    .project-info p{
+      color:#d1d5db;
+      line-height:28px;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact p{
+      margin:15px 0;
+      color:#d1d5db;
+      font-size:18px;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#0f172a;
+      color:#d1d5db;
+      margin-top:50px;
+    }
+
+    /* TYPING EFFECT */
+
+    .typing{
+      color:white;
+    }
+
+    .typing::after{
+      content:"";
+      animation:typing 6s infinite;
+    }
+
+    @keyframes typing{
+
+      0%{
+        content:"Web Developer";
+      }
+
+      50%{
+        content:"Frontend Developer";
+      }
+
+      100%{
+        content:"Full Stack Developer";
+      }
+
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes leftSlide{
+
+      0%{
+        transform:translateX(-100px);
+        opacity:0;
+      }
+
+      100%{
+        transform:translateX(0);
+        opacity:1;
+      }
+
+    }
+
+    @keyframes rightSlide{
+
+      0%{
+        transform:translateX(100px);
+        opacity:0;
+      }
+
+      100%{
+        transform:translateX(0);
+        opacity:1;
+      }
+
+    }
+
+    @keyframes topSlide{
+
+      0%{
+        transform:translateY(-100px);
+        opacity:0;
+      }
+
+      100%{
+        transform:translateY(0);
+        opacity:1;
+      }
+
+    }
+
+    @keyframes bottomSlide{
+
+      0%{
+        transform:translateY(100px);
+        opacity:0;
+      }
+
+      100%{
+        transform:translateY(0);
+        opacity:1;
+      }
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+        padding-top:120px;
+        gap:30px;
+      }
+
+      .hero-text h1{
+        font-size:42px;
+        line-height:55px;
+      }
+
+      .hero-text h3{
+        font-size:22px;
+      }
+
+      .hero-text p{
+        font-size:15px;
+        line-height:28px;
+      }
+
+      .hero-img img{
+        width:220px;
+        height:220px;
+        margin-bottom:20px;
+      }
+
+      .about-container img{
+        width:220px;
+        height:220px;
+      }
+
+      .title{
+        font-size:38px;
+      }
+
+      .project-card img{
+        height:180px;
+      }
+
+      .social-btns{
+        justify-content:center;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .about-container{
+        text-align:center;
+        justify-content:center;
+        gap:30px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+
+    <div class="logo">Arooj.</div>
+
+    <nav>
+
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+
+    </nav>
+
+  </header>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+
+      <h3>Hello, It's Me</h3>
+
+      <h1>Arooj Fatima</h1>
+
+      <h3>
+        Professional <span class="typing"></span>
+      </h3>
+
+      <p>
+        Passionate frontend and full stack web developer creating
+        modern, responsive and animated websites using HTML, CSS,
+        JavaScript, React JS and backend technologies.
+      </p>
+
+      <a href="#contact" class="btn">Hire Me</a>
+
+      <div class="social-btns">
+
+        <a href="https://github.com/codebyarooj" target="_blank" class="social-btn">
+          GitHub
+        </a>
+
+        <a href="https://linkedin.com/in/aroojfatima" target="_blank" class="social-btn">
+          LinkedIn
+        </a>
+
+        <a href="Arooj Resume.pdf" download class="social-btn">
+          Download CV
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-img">
+
+      <img src="ChatGPT Image May 25, 2026, 11_11_01 PM.png" alt="">
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="title">About Me</h2>
+
+    <div class="about-container">
+
+      <img src="ChatGPT Image May 25, 2026, 11_11_01 PM.png">
+
+      <div class="about-text">
+
+        <p>
+          My name is Arooj Fatima. I am a Software Engineering student at Government College University Fsd
+          and passionate web developer with strong frontend and backend
+          development skills.
+
+          I can build ecommerce websites, portfolio websites,
+          business websites, landing pages and responsive web applications.
+
+          I love creating modern UI designs with smooth animations
+          and professional layouts.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2 class="title">My Skills</h2>
+
+    <div class="skills">
+
+      <div class="skill-box">
+        <h3>HTML5</h3>
+        <p>Professional Website Structure</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>CSS3</h3>
+        <p>Modern Responsive UI Design</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>JavaScript</h3>
+        <p>Interactive Website Functionality</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>React JS</h3>
+        <p>Frontend Application Development</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Node JS</h3>
+        <p>Backend Web Development</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>MongoDB</h3>
+        <p>Database Management</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <h2 class="title">Projects</h2>
+
+    <div class="projects">
+
+      <div class="project-card">
+
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1115&auto=format&fit=crop">
+
+        <div class="project-info">
+
+          <h3>Ecommerce Website</h3>
+
+          <p>
+            Modern ecommerce website with shopping cart
+            and responsive design.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=1170&auto=format&fit=crop">
+
+        <div class="project-info">
+
+          <h3>Portfolio Website</h3>
+
+          <p>
+            Animated modern personal portfolio website
+            with smooth interface.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1170&auto=format&fit=crop">
+
+        <div class="project-info">
+
+          <h3>Amazon Clone</h3>
+
+          <p>
+            Responsive Amazon style shopping website
+            with clean UI design.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+  </section>
+
+<!-- YAHAN CERTIFICATE SECTION PASTE KARO -->
+
+<section id="certificates">
+
+  <h2 class="title">Certificates</h2>
+
+  <div class="projects">
+
+    <div class="project-card">
+
+      <div class="project-info">
+
+        <h3>JavaScript Essentials 1</h3>
+
+        <p>
+          Successfully completed JavaScript Essentials 1 through
+          Cisco Networking Academy.
+
+          Completion Date: 12 May 2026
+
+          Skills Covered:
+          JavaScript Fundamentals, Functions,
+          Arrays, Objects and Problem Solving.
+        </p>
+
+        <br>
+
+        <a href="JavaScript_Essentials_1_certificate_aroojfatima1811-gmail-com_81765c9a-3d0e-495e-a971-9f3bea515522.pdf"
+           target="_blank"
+           class="btn">
+           View Certificate
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <h2 class="title">Contact Me</h2>
+
+    <div class="contact">
+
+      <p>Email: aroojfatima1811@gmail.com</p>
+
+      <p>GitHub: github.com/codebyarooj</p>
+
+      <p>LinkedIn: linkedin.com/in/aroojfatima</p>
+
+      <p>Available For Freelance Web Development Projects</p>
+
+      <a href="mailto:aroojfatima1811@gmail.com" class="btn">
+        Send Email
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Arooj Fatima | All Rights Reserved
+
+  </footer>
+
+  <!-- SCROLL ANIMATION -->
+
+  <script>
+
+    window.addEventListener("scroll",()=>{
+
+      const cards=document.querySelectorAll(".project-card,.skill-box");
+
+      cards.forEach(card=>{
+
+        const top=card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+
+          card.style.opacity="1";
+          card.style.transform="translateY(0)";
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
